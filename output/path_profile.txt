@@ -1,0 +1,8 @@
+CALL:main->add
+CALL:main->f2
+CALL:f2->f3
+CALL:f2->f1
+CALL:f2->f4
+CALL:f2->compute
+CALL:main->add
+CALL:main->f4
