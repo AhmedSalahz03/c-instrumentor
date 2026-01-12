@@ -102,13 +102,18 @@ def instrument_code(code):
                     output.append(f'    printf("[INSTR]DURATION:{current_function}:%f\\n", __dur_{current_function});')
                     output.append(f'    __caller = __caller_stack[--__caller_sp];')
                     output.append(line)
+                continue
 
             # If we reach the closing brace of the function
 
             if brace_depth == 0 and "}" in stripped:
                 # Insert END & DURATION before the closing brace only if an END was not just added
                 last = output[-1].strip() if output else ''
-                if not last.startswith(f'printf("[INSTR]END:{current_function}'):
+                should_emit = (
+                    not last.startswith(f'printf("[INSTR]END:{current_function}')
+                    and not last.startswith('return')
+                )
+                if should_emit:
                     output.append(f'    printf("[INSTR]END:{current_function}\\n");')
                     output.append(f'    __dur_{current_function} = __now_seconds() - __start_{current_function};')
                     output.append(f'    printf("[INSTR]DURATION:{current_function}:%f\\n", __dur_{current_function});')

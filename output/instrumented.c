@@ -25,11 +25,6 @@ int add(int a, int b) {
     printf("[INSTR]DURATION:add:%f\n", __dur_add);
     __caller = __caller_stack[--__caller_sp];
     return a + b;
-    return a + b;
-    printf("[INSTR]END:add\n");
-    __dur_add = __now_seconds() - __start_add;
-    printf("[INSTR]DURATION:add:%f\n", __dur_add);
-    __caller = __caller_stack[--__caller_sp];
 }
 
 void f1() {
@@ -56,7 +51,6 @@ int f3(int x) {
     printf("[INSTR]DURATION:f3:%f\n", __dur_f3);
     __caller = __caller_stack[--__caller_sp];
         return -1;
-        return -1;
     }
     for (volatile long __busy_f3 = 0; __busy_f3 < ITERATIONS/10; ++__busy_f3) {}
     printf("Inside f3\n");
@@ -65,11 +59,6 @@ int f3(int x) {
     printf("[INSTR]DURATION:f3:%f\n", __dur_f3);
     __caller = __caller_stack[--__caller_sp];
     return x * 2;
-    return x * 2;
-    printf("[INSTR]END:f3\n");
-    __dur_f3 = __now_seconds() - __start_f3;
-    printf("[INSTR]DURATION:f3:%f\n", __dur_f3);
-    __caller = __caller_stack[--__caller_sp];
 }
 
 void f4(const char* s, int n) {
@@ -86,7 +75,6 @@ void f4(const char* s, int n) {
         __caller = __caller_stack[--__caller_sp];
         return;
     }
-        if (i == 1) return; 
     }
     printf("End f4\n");
     printf("[INSTR]END:f4\n");
@@ -110,11 +98,6 @@ double compute(double x) {
     printf("[INSTR]DURATION:compute:%f\n", __dur_compute);
     __caller = __caller_stack[--__caller_sp];
     return sum;
-    return sum;
-    printf("[INSTR]END:compute\n");
-    __dur_compute = __now_seconds() - __start_compute;
-    printf("[INSTR]DURATION:compute:%f\n", __dur_compute);
-    __caller = __caller_stack[--__caller_sp];
 }
 
 void f2() {
@@ -152,9 +135,4 @@ int main() {
     printf("[INSTR]DURATION:main:%f\n", __dur_main);
     __caller = __caller_stack[--__caller_sp];
     return 0;
-    return 0;
-    printf("[INSTR]END:main\n");
-    __dur_main = __now_seconds() - __start_main;
-    printf("[INSTR]DURATION:main:%f\n", __dur_main);
-    __caller = __caller_stack[--__caller_sp];
 }

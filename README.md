@@ -84,7 +84,6 @@ This project provides a Python tool to automatically instrument C source code fo
 ## Limitations
 - The instrumentation is designed for simple C programs only.
 - Object-oriented features (C++ classes, methods, inheritance) are not supported.
-- Recursive function calls are not handled and may produce incorrect logs.
 - Multi-line or complex function signatures may not be detected reliably.
 
 You can modify `input/test.c` to test different function call patterns.
